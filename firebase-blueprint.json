@@ -1,0 +1,295 @@
+{
+  "entities": {
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Private learning profile and high-level progress summary for an authenticated student.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Authentication user UID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Student display name."
+        },
+        "lastLessonId": {
+          "type": "string",
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_\\-]*$",
+          "description": "Most recently viewed lesson identifier."
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark"],
+          "description": "Preferred UI color theme."
+        },
+        "safetyAcknowledged": {
+          "type": "boolean",
+          "description": "Whether the student acknowledged Electrical Safety Academy guidelines."
+        },
+        "completedLessonsCount": {
+          "type": "number",
+          "description": "Count of completed curriculum lessons."
+        },
+        "completedQuizzesCount": {
+          "type": "number",
+          "description": "Count of completed assessments."
+        },
+        "averageQuizScore": {
+          "type": "number",
+          "description": "Average percentage score across quiz attempts."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of profile creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest update."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "lastLessonId",
+        "theme",
+        "safetyAcknowledged",
+        "completedLessonsCount",
+        "completedQuizzesCount",
+        "averageQuizScore",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LessonState": {
+      "title": "LessonState",
+      "description": "Per-lesson completion, bookmark status, and personal study notes for a student.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lessonId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "moduleId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "bookmarked": {
+          "type": "boolean"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "lessonId",
+        "moduleId",
+        "completed",
+        "bookmarked",
+        "note",
+        "updatedAt"
+      ]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Recorded quiz or exam attempt with score and weak topic breakdown.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "quizId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "quizTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "score": {
+          "type": "number"
+        },
+        "correctCount": {
+          "type": "number"
+        },
+        "totalCount": {
+          "type": "number"
+        },
+        "weakTopics": {
+          "type": "array",
+          "description": "Up to 15 weak topic names identified from missed questions."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "quizId",
+        "quizTitle",
+        "category",
+        "score",
+        "correctCount",
+        "totalCount",
+        "weakTopics",
+        "createdAt"
+      ]
+    },
+    "SavedCircuit": {
+      "title": "SavedCircuit",
+      "description": "Saved schematic or virtual lab circuit design created in Circuit Design Studio.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["beginner", "intermediate", "advanced"]
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "components": {
+          "type": "array",
+          "description": "Up to 60 schematic components."
+        },
+        "wires": {
+          "type": "array",
+          "description": "Up to 120 schematic wire segments."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "difficulty",
+        "description",
+        "components",
+        "wires",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EarnedCertificate": {
+      "title": "EarnedCertificate",
+      "description": "Earned completion certificate issued after verified course completion and exam pass.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "trackTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "completionPercent": {
+          "type": "number"
+        },
+        "examScore": {
+          "type": "number"
+        },
+        "certificateCode": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "issuedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "studentName",
+        "trackTitle",
+        "completionPercent",
+        "examScore",
+        "certificateCode",
+        "issuedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Private student profile document."
+    },
+    "/users/{userId}/lessonStates/{lessonId}": {
+      "schema": { "$ref": "#/entities/LessonState" },
+      "description": "Per-lesson completion, bookmarks, and notes."
+    },
+    "/users/{userId}/quizAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Student quiz and exam attempt history."
+    },
+    "/users/{userId}/circuits/{circuitId}": {
+      "schema": { "$ref": "#/entities/SavedCircuit" },
+      "description": "Student saved circuit designs from Circuit Design Studio."
+    },
+    "/users/{userId}/certificates/{certId}": {
+      "schema": { "$ref": "#/entities/EarnedCertificate" },
+      "description": "Verified earned certificates for the student."
+    }
+  }
+}

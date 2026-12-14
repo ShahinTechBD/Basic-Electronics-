@@ -1,0 +1,8 @@
+{
+  "name": "Shahin_Tech Basic Electronics",
+  "description": "Complete Basic Electronics Learning Academy, Virtual Lab, Circuit Design Studio, 25+ Calculators, PCB Repair & Troubleshooting Training in Bangla and English by Muhammad Shahin.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
